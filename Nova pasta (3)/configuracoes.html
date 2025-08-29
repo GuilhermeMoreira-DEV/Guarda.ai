@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Guarda.AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span class="logo-text">Guarda.AI</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="client-info">
+                <div class="client-avatar">
+                    <i class="fas fa-store"></i>
+                </div>
+                <header class="bg-blue-600 text-white p-4 flex justify-between items-center">
+                    <h1 class="text-xl font-bold"><span id="nomeFantasia">Empresa</span></h1>
+                    <button onclick="logout()"
+                        class="bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-200">Sair</button>
+                </header>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="vendas.html" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Vendas</span>
+                </a>
+                <a href="produtos.html" class="nav-item">
+                    <i class="fas fa-box"></i>
+                    <span>Produtos</span>
+                </a>
+                <a href="clientes.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <a href="relatorios.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Relatórios</span>
+                </a>
+                <a href="configuracoes.html" class="nav-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Configurações</h1>
+                    <p>Personalize sua experiência</p>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Perfil da Empresa</h3>
+                        </div>
+                        <div class="card-content">
+                            <form class="settings-form" id="perfilForm">
+                                <div class="form-group">
+                                    <label>Nome da Empresa</label>
+                                    <input type="text" id="inputNomeFantasia" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>CNPJ</label>
+                                    <input type="text" id="inputCNPJ" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="inputEmail" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Telefone</label>
+                                    <input type="tel" id="inputTelefone" class="form-input">
+                                </div>
+                                <button type="submit" class="btn-primary">Salvar Alterações</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Outras seções permanecem iguais -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Função de logout
+        function logout() {
+            // Se estiver usando token, remover aqui
+            window.location.href = "home.html";
+        }
+
+        // Função para buscar dados do banco
+        async function carregarPerfil() {
+            try {
+                const response = await fetch('http://localhost:3000/api/usuario'); // substitua pela URL real do seu backend
+                if (!response.ok) throw new Error("Erro ao carregar dados do usuário");
+                const usuario = await response.json();
+
+                // Preenche campos do perfil
+                document.getElementById("nomeFantasia").innerText = usuario.nomeFantasia;
+                document.getElementById("inputNomeFantasia").value = usuario.nomeFantasia;
+                document.getElementById("inputCNPJ").value = usuario.cnpj;
+                document.getElementById("inputEmail").value = usuario.email;
+                document.getElementById("inputTelefone").value = usuario.telefone;
+            } catch (error) {
+                console.error(error);
+                alert("Não foi possível carregar os dados da empresa.");
+                window.location.href = "home.html"; // volta para login
+            }
+        }
+
+        carregarPerfil();
+
+        // Exemplo de salvar alterações (envia para backend)
+        document.getElementById("perfilForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const dados = {
+                nomeFantasia: document.getElementById("inputNomeFantasia").value,
+                cnpj: document.getElementById("inputCNPJ").value,
+                email: document.getElementById("inputEmail").value,
+                telefone: document.getElementById("inputTelefone").value
+            };
+            try {
+                const res = await fetch('http://localhost:3000/api/usuario', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+                if (!res.ok) throw new Error("Erro ao salvar alterações");
+                alert("Perfil atualizado com sucesso!");
+            } catch (error) {
+                console.error(error);
+                alert("Não foi possível salvar as alterações.");
+            }
+        });
+    </script>
+    <script>
+  const toggle = document.getElementById("themeToggle");
+  const body = document.body;
+
+  toggle.addEventListener("click", () => {
+    const currentTheme = body.getAttribute("data-theme");
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+    body.setAttribute("data-theme", newTheme);
+
+    // Troca o ícone (lua ↔ sol)
+    toggle.innerHTML = newTheme === "dark" 
+      ? '<i class="fas fa-moon"></i>' 
+      : '<i class="fas fa-sun"></i>';
+
+    // Salva no navegador
+    localStorage.setItem("theme", newTheme);
+  });
+
+  // Carrega o tema salvo ao abrir a página
+  window.addEventListener("DOMContentLoaded", () => {
+    const savedTheme = localStorage.getItem("theme") || "light";
+    body.setAttribute("data-theme", savedTheme);
+    toggle.innerHTML = savedTheme === "dark" 
+      ? '<i class="fas fa-moon"></i>' 
+      : '<i class="fas fa-sun"></i>';
+  });
+</script>
+
+</body>
+
+</html>

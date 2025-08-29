@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Guarda.AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span class="logo-text">Guarda.AI</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="client-info">
+                <div class="client-avatar">
+                    <i class="fas fa-store"></i>
+                </div>
+                <header class="bg-blue-600 text-white p-4 flex justify-between items-center">
+                    <h1 class="text-xl font-bold"><span id="nomeFantasia">Empresa</span></h1>
+                    
+
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="vendas.html" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Vendas</span>
+                </a>
+                <a href="produtos.html" class="nav-item">
+                    <i class="fas fa-box"></i>
+                    <span>Produtos</span>
+                </a>
+                <a href="clientes.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <a href="relatorios.html" class="nav-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Relatórios</span>
+                </a>
+                <a href="configuracoes.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Relatórios</h1>
+                    <p>Análises e insights detalhados</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-primary">
+                        <i class="fas fa-download"></i>
+                        Exportar
+                    </button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="reports-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Vendas por Período</h3>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="periodChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Top Produtos</h3>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="productsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Performance Mensal</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Receita Total</span>
+                                    <span class="metric-value">R$ 1.243.567</span>
+                                    <span class="metric-change positive">+19.4%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Pedidos</span>
+                                    <span class="metric-value">8.429</span>
+                                    <span class="metric-change positive">+12.8%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Ticket Médio</span>
+                                    <span class="metric-value">R$ 147.50</span>
+                                    <span class="metric-change positive">+5.9%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Relatórios Disponíveis</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="reports-list">
+                                <div class="report-item">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <div class="report-info">
+                                        <h4>Relatório de Vendas</h4>
+                                        <p>Análise completa das vendas mensais</p>
+                                    </div>
+                                    <button class="btn-secondary">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                                <div class="report-item">
+                                    <i class="fas fa-users"></i>
+                                    <div class="report-info">
+                                        <h4>Relatório de Clientes</h4>
+                                        <p>Base de clientes e comportamento</p>
+                                    </div>
+                                    <button class="btn-secondary">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                                <div class="report-item">
+                                    <i class="fas fa-box"></i>
+                                    <div class="report-info">
+                                        <h4>Relatório de Estoque</h4>
+                                        <p>Controle e movimentação de produtos</p>
+                                    </div>
+                                    <button class="btn-secondary">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Checar se o usuário está logado
+        const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+        if (!usuarioLogado) {
+            window.location.href = "home.html"; // redireciona se não estiver logado
+        } else {
+            // Coloca o Nome Fantasia no span
+            document.getElementById("nomeFantasia").innerText = usuarioLogado.nomeFantasia;
+        }
+
+        // Função de logout
+        function logout() {
+            localStorage.removeItem("usuarioLogado");
+            window.location.href = "home.html";
+        }
+    </script>
+    <script>
+  const toggle = document.getElementById("themeToggle");
+  const body = document.body;
+
+  toggle.addEventListener("click", () => {
+    const currentTheme = body.getAttribute("data-theme");
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+    body.setAttribute("data-theme", newTheme);
+
+    // Troca o ícone (lua ↔ sol)
+    toggle.innerHTML = newTheme === "dark" 
+      ? '<i class="fas fa-moon"></i>' 
+      : '<i class="fas fa-sun"></i>';
+
+    // Salva no navegador
+    localStorage.setItem("theme", newTheme);
+  });
+
+  // Carrega o tema salvo ao abrir a página
+  window.addEventListener("DOMContentLoaded", () => {
+    const savedTheme = localStorage.getItem("theme") || "light";
+    body.setAttribute("data-theme", savedTheme);
+    toggle.innerHTML = savedTheme === "dark" 
+      ? '<i class="fas fa-moon"></i>' 
+      : '<i class="fas fa-sun"></i>';
+  });
+</script>
+
+
+</body>
+</html>

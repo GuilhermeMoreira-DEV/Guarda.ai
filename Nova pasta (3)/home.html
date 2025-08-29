@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="midias/escudo.png">
+    <title>Guarda.ai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+</head>
+
+
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+                    <h1  class="text-2xl font-bold text-gray-800">Guarda.ai</h1>
+             
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#inicio" class="text-gray-600 hover:text-blue-600 transition">Início</a>
+                    <a href="#problemas" class="text-gray-600 hover:text-blue-600 transition">Problemas</a>
+                    <a href="#solucao" class="text-gray-600 hover:text-blue-600 transition">Solução</a>
+                    <a href="#planos" class="text-gray-600 hover:text-blue-600 transition">Planos</a>
+                    <a href="#contato" class="text-gray-600 hover:text-blue-600 transition">Contato</a>
+                    <a href="javascript:void(0)" class="text-gray-600 hover:text-blue-600 transition" onclick="abrirModal()">Minha conta</a>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    - Hero Section -->
+    <section id="inicio" class="pt-20 bg-gradient-to-br from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-6 py-20">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-5xl font-bold mb-6">Proteja seus  Dados  com Inteligência Artificial</h2>
+                <p class="text-xl mb-8 text-blue-100">Backup automático e seguro para pedidos, receitas, clientes e
+                    vendas. Nunca mais perca informações importantes do seu negócio.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="abrirVideo()"
+                        class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition flex items-center justify-center">
+                        <i class="fas fa-play mr-2"></i>Ver Demonstração
+                    </button>
+                    <a href="dashboard.html">
+   
+
+
+</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal do vídeo -->
+    <div id="videoModal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center">
+        <div class="relative w-11/12 max-w-4xl">
+            <span onclick="fecharVideo()"
+                class="absolute -top-10 right-0 text-white text-4xl cursor-pointer">&times;</span>
+            <video id="videoPlayer" controls autoplay class="w-full rounded-lg shadow-lg">
+                <source src="midias/Proteja-os-Dados-da-Sua-Lanchonete-com-Inteligencia-Artificial.mp4"
+                    type="video/mp4">
+                Seu navegador não suporta vídeo.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        function abrirVideo() {
+            document.getElementById('videoModal').classList.remove('hidden');
+        }
+
+        function fecharVideo() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('videoPlayer');
+            modal.classList.add('hidden');
+            video.pause();
+            video.currentTime = 0;
+        }
+    </script>
+
+    <!-- Problemas Section -->
+    <section id="problemas" class="py-20 bg-red-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Os Riscos que Seu comercio enfrenta</h3>
+                <p class="text-xl text-gray-600">Dados perdidos podem significar prejuízos enormes</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Perda de Pedidos</h4>
+                    <p class="text-gray-600">Sistema travou e perdeu todos os pedidos do dia? Clientes insatisfeitos e
+                        receita perdida.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Cadastro de Clientes</h4>
+                    <p class="text-gray-600">Perder a base de clientes significa perder relacionamento e oportunidades
+                        de fidelização.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Relatórios Financeiros</h4>
+                    <p class="text-gray-600">Sem histórico de vendas, como tomar decisões estratégicas ou prestar
+                        contas?</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <div class="bg-red-600 text-white p-6 rounded-lg max-w-2xl mx-auto">
+                    <h4 class="text-2xl font-bold mb-2">💸 Prejuízo Médio: R$ 15.000</h4>
+                    <p class="text-lg">É quanto uma lanchonete perde em média quando há perda total de dados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solução Section -->
+    <section id="solucao" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">A Solução Guarda.ai</h3>
+                <p class="text-xl text-gray-600">Backup inteligente e automático para seu negócio</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+                <div>
+                    <img src="/placeholder.svg?height=400&width=500" alt="Dashboard Guarda.ai"
+                        class="rounded-xl shadow-lg">
+                </div>
+
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-robot text-green-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">Backup Automático com IA</h4>
+                            <p class="text-gray-600">Nossa inteligência artificial monitora e faz backup de todos os
+                                dados automaticamente, sem intervenção manual.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-cloud text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">Armazenamento Seguro na Nuvem</h4>
+                            <p class="text-gray-600">Dados criptografados e armazenados em múltiplos servidores. Acesse
+                                de qualquer lugar, a qualquer hora.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div
+                            class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-history text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">Recuperação Instantânea</h4>
+                            <p class="text-gray-600">Restaure seus dados em segundos. Pedidos, clientes, receitas - tudo
+                                volta ao normal rapidamente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Por Que Escolher o Guarda.ai?</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div class="text-center">
+                    <div class="bg-green-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">99.9% Uptime</h4>
+                    <p class="text-gray-600">Disponibilidade garantida</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-blue-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lock text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Criptografia</h4>
+                    <p class="text-gray-600">Dados 100% seguros</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-purple-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Suporte 24/7</h4>
+                    <p class="text-gray-600">Ajuda quando precisar</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-orange-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">App Mobile</h4>
+                    <p class="text-gray-600">Controle total no celular</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos Section -->
+    <section id="planos" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Nossos Planos</h3>
+                <p class="text-xl text-gray-600">Escolha o plano ideal para o seu negócio</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plano Básico -->
+                <div class="bg-white border-2 border-gray-200 rounded-xl p-8 text-center">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4">Básico</h4>
+                    <div class="text-4xl font-bold text-blue-600 mb-6">R$ 29,90<span
+                            class="text-lg text-gray-500">/mês</span></div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Backup a cada 72 Horas
+                               </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>10GB de
+                            armazenamento</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Suporte via chamado
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Restauração básica
+                       
+                        <li class=""><i class="fas fa-check text-white-500 mr-3"></i>
+                        </li>
+                         <li class=""><i class="fas fa-check text-white-500 mr-3"></i>
+                        </li>
+                        </ul>
+                       
+                        </li>
+                    </ul>
+                    <button
+                        class="w-full bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">
+                        Escolher Plano
+                    </button>
+                </div>
+
+                <!-- Plano Profissional -->
+                <div class="bg-blue-600 text-white rounded-xl p-8 text-center transform scale-105 shadow-xl">
+                    <div class="bg-yellow-400 text-blue-600 px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">
+                        MAIS POPULAR</div>
+                    <h4 class="text-2xl font-bold mb-4">Profissional</h4>
+                    <div class="text-4xl font-bold mb-6">R$ 99,90<span class="text-lg text-blue-200">/mês</span></div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Backup diario 
+                            </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>50GB de
+                            armazenamento</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Suporte 24/7</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Restauração
+                            instantânea</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>IA Básica 
+                        </li>
+                                         </ul>
+                       
+                        <button
+                        class="w-full bg-white text-blue-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                        Escolher Plano
+                    </button>
+                </div>
+
+                <!-- Plano Enterprise -->
+                <div class="bg-white border-2 border-gray-200 rounded-xl p-8 text-center">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4">Enterprise</h4>
+                    <div class="text-4xl font-bold text-blue-600 mb-6">R$ 399,90<span
+                            class="text-lg text-gray-500">/mês</span></div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Backup em tempo
+                            real
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>500GB de
+                            armazenamento</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Suporte
+                            exclusivo </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Múltiplas filiais
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>IA avançada</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Consultoria
+                            personalizada</li>
+                    </ul>
+
+                    <style>
+                        .text-white-500 {
+    --tw-text-opacity: 1;
+    color: rgb(255 255 255);
+}
+                    </style>
+                    <button
+                        class="w-full bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">
+                        Escolher Plano
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-4">💰 <strong>Oferta especial:</strong> 30 dias grátis para novos clientes
+                </p>
+                <p class="text-sm text-gray-500">Sem compromisso • Cancele quando quiser • Suporte incluído</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">O Que Nossos Clientes Dizem</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="/placeholder.svg?height=60&width=60" alt="João Silva"
+                            class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">João Silva</h4>
+                            <p class="text-gray-600">Dono da Lanchonete do João</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Depois que contratei o Guarda.ai, durmo tranquilo. Já tive problema
+                        com o sistema duas vezes e em segundos estava tudo funcionando normal. Vale cada centavo!"</p>
+                    <div class="flex text-yellow-400 mt-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="/placeholder.svg?height=60&width=60" alt="Maria Santos"
+                            class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Maria Santos</h4>
+                            <p class="text-gray-600">Proprietária da Pizzaria Bella</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"O melhor investimento que fiz para minha pizzaria. Perdi dados uma
+                        vez antes do Guarda.ai e foi um pesadelo. Agora tenho segurança total!"</p>
+                    <div class="flex text-yellow-400 mt-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-4xl font-bold mb-6">Proteja Seus dados Hoje Mesmo</h3>
+            <p class="text-xl mb-8 text-blue-100">Não espere perder dados importantes. Comece seu teste gratuito agora!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                    class="bg-white text-blue-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-rocket mr-2"></i>Começar Teste Grátis
+                </button>
+                <button
+                    class="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-blue-600 transition">
+                    <i class="fas fa-phone mr-2"></i>Falar com Especialista
+                </button>
+            </div>
+            <p class="text-sm text-blue-200 mt-4">✅ Sem cartão de crédito • ✅ Configuração em 5 minutos • ✅ Suporte
+                incluído</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-shield-alt text-blue-400 text-2xl"></i>
+                        <h4 class="text-xl font-bold">Guarda.ai</h4>
+                    </div>
+                    <p class="text-gray-400">Protegendo os dados dos brasileiros com tecnologia de ponta.
+                    </p>
+                </div>
+
+                <div>
+                    <h5 class="font-bold mb-4">Produto</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Funcionalidades</a></li>
+                        <li><a href="#" class="hover:text-white transition">Preços</a></li>
+                        <li><a href="#" class="hover:text-white transition">Segurança</a></li>
+                        <li><a href="#" class="hover:text-white transition">API</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold mb-4">Suporte</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Central de Ajuda</a></li>
+                        <li><a href="#" class="hover:text-white transition">Documentação</a></li>
+                        <li><a href="#" class="hover:text-white transition">Status do Sistema</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold mb-4">Contato</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i>(43) 98429-4263</li>
+                        <li><i class="fas fa-envelope mr-2"></i>contato@guarda.ai</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Londrina, PR</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i
+                                class="fab fa-facebook text-xl"></i></a>
+                         <a href="https://www.instagram.com/zehenrique_16/?hl=pt-br" target="_blank" class="text-gray-400 hover:text-white transition">
+  <i class="fab fa-instagram text-xl"></i>
+</a>
+                       <a href="https://www.linkedin.com/in/josé-henrique-02696b228" target="_blank" class="text-gray-400 hover:text-white transition">
+  <i class="fab fa-linkedin text-xl"></i>
+</a>
+                                <a href="https://wa.me/5543984294263" target="_blank" class="text-gray-400 hover:text-white transition">
+  <i class="fab fa-whatsapp text-xl"></i>
+</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Guarda.ai. Todos os direitos reservados. | Política de Privacidade | Termos de Uso</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animação simples para elementos quando aparecem na tela
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animação aos cards
+        document.querySelectorAll('.bg-white').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+
+    <!-- Modal de Login/Cadastro -->
+    <div class="overlay" id="overlay" style="display:none;">
+        <div class="modal bg-white p-6 rounded-xl w-80 shadow-lg relative">
+            <!-- Botão fechar -->
+            <span class="absolute top-2 right-3 cursor-pointer text-gray-500 hover:text-gray-800 text-xl"
+                onclick="fecharModal()">✖</span>
+    
+            <!-- Login -->
+            <div id="loginForm">
+                <h2 class="text-center text-xl font-bold mb-4">Login</h2>
+                <div class="mb-3">
+                    <label class="block text-sm mb-1">Usuário</label>
+                    <input type="text" id="loginUsuario" class="w-full border rounded px-2 py-1">
+                </div>
+                <div class="mb-3">
+                    <label class="block text-sm mb-1">Senha</label>
+                    <input type="password" id="loginSenha" class="w-full border rounded px-2 py-1">
+                </div>
+                <button onclick="login()"
+                    class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Entrar</button>
+                <div class="text-center text-blue-600 mt-3 cursor-pointer" onclick="mostrarCadastro()">Não tem conta?
+                    Cadastre-se</div>
+            </div>
+    
+            <!-- Cadastro -->
+            <div id="cadastroForm" style="display:none;">
+                <h2 class="text-center text-xl font-bold mb-4">Cadastro</h2>
+                <div class="mb-3"><label class="block text-sm mb-1">Nome Fantasia</label><input type="text"
+                        id="cadNomeFantasia" class="w-full border rounded px-2 py-1"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Razão Social</label><input type="text"
+                        id="cadRazaoSocial" class="w-full border rounded px-2 py-1"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">CNPJ</label><input type="text" id="cadCNPJ"
+                        class="w-full border rounded px-2 py-1"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Endereço</label><input type="text" id="cadEndereco"
+                        class="w-full border rounded px-2 py-1"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Usuário</label><input type="text" id="cadUsuario"
+                        class="w-full border rounded px-2 py-1"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Senha</label><input type="password" id="cadSenha"
+                        class="w-full border rounded px-2 py-1"></div>
+                <button onclick="cadastrar()"
+                    class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Cadastrar</button>
+                <div class="text-center text-blue-600 mt-3 cursor-pointer" onclick="mostrarLogin()">Já tem conta? Faça login
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    // Abrir e fechar modal
+    function abrirModal() {
+        document.getElementById("overlay").style.display = "flex";
+    }
+
+    function fecharModal() {
+        document.getElementById("overlay").style.display = "none";
+    }
+
+    // Alternar entre login e cadastro
+    function mostrarCadastro() {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("cadastroForm").style.display = "block";
+    }
+
+    function mostrarLogin() {
+        document.getElementById("cadastroForm").style.display = "none";
+        document.getElementById("loginForm").style.display = "block";
+    }
+
+    // Cadastrar usuário
+    function cadastrar() {
+        const user = {
+            nomeFantasia: document.getElementById("cadNomeFantasia").value,
+            razaoSocial: document.getElementById("cadRazaoSocial").value,
+            cnpj: document.getElementById("cadCNPJ").value,
+            endereco: document.getElementById("cadEndereco").value,
+            usuario: document.getElementById("cadUsuario").value,
+            senha: document.getElementById("cadSenha").value
+        };
+
+        if (!user.usuario || !user.senha) {
+            alert("Preencha usuário e senha!");
+            return;
+        }
+
+        localStorage.setItem("usuarioSistema", JSON.stringify(user));
+        alert("Cadastro realizado com sucesso!");
+        mostrarLogin();
+    }
+
+    // Login
+    function login() {
+        const usuario = document.getElementById("loginUsuario").value;
+        const senha = document.getElementById("loginSenha").value;
+
+        const user = JSON.parse(localStorage.getItem("usuarioSistema"));
+
+        if (user && user.usuario === usuario && user.senha === senha) {
+            alert("Login realizado com sucesso!");
+            fecharModal();
+        } else {
+            alert("Usuário ou senha incorretos!");
+        }
+    }
+</script>
+
+<script>
+    function login() {
+            const usuario = document.getElementById("loginUsuario").value;
+            const senha = document.getElementById("loginSenha").value;
+
+            const user = JSON.parse(localStorage.getItem("usuarioSistema"));
+
+            if (user && user.usuario === usuario && user.senha === senha) {
+                // Marca como logado
+                localStorage.setItem("usuarioLogado", JSON.stringify(user));
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Usuário ou senha incorretos!");
+            }
+        }
+
+</script>
+
+
+</html>
